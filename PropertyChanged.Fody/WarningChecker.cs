@@ -29,7 +29,8 @@ public partial class ModuleWeaver
 
         if (setMethod.Name == "set_Item" && setMethod.Parameters.Count == 2 && setMethod.Parameters[1].Name == "value")
         {
-            return "Property is an indexer.";
+            return null;
+            //return "Property is an indexer.";
         }
         if (setMethod.Parameters.Count > 1)
         {
