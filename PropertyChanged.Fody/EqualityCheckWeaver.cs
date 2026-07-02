@@ -49,7 +49,7 @@ public class EqualityCheckWeaver
         var methodDefinition = propertyData.PropertyDefinition.GetMethod.GetGeneric();
         var instruction = Instruction.Create(OpCodes.Call, methodDefinition);
 
-        if (propertyReference.HasParameters)
+        if (propertyReference.IsIndexer())
         {
             InjectEqualityCheckWithParameters(instruction, propertyReference);
             return;
