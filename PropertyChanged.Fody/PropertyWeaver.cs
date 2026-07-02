@@ -227,7 +227,7 @@ public class PropertyWeaver(
     {
         index = instructions.Insert(index,
             Instruction.Create(OpCodes.Ldarg_0),
-            Instruction.Create(OpCodes.Ldsfld, weaver.EventArgsCache.GetEventArgsField(property.Name)));
+            Instruction.Create(OpCodes.Ldsfld, weaver.EventArgsCache.GetEventArgsField(property)));
 
         return instructions.Insert(index, CallEventInvoker(property).ToArray());
     }
@@ -237,7 +237,7 @@ public class PropertyWeaver(
         index = instructions.Insert(index,
             Instruction.Create(OpCodes.Ldarg_0),
             Instruction.Create(OpCodes.Ldarg_0),
-            Instruction.Create(OpCodes.Ldsfld, weaver.EventArgsCache.GetEventArgsField(property.Name)));
+            Instruction.Create(OpCodes.Ldsfld, weaver.EventArgsCache.GetEventArgsField(property)));
 
         return instructions.Insert(index, CallEventInvoker(property).ToArray());
     }
