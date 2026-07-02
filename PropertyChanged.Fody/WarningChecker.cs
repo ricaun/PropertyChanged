@@ -34,7 +34,8 @@ public partial class ModuleWeaver
         }
         if (setMethod.Parameters.Count > 1)
         {
-            return "Property takes more than one parameter.";
+            return null;
+            //return "Property takes more than one parameter.";
         }
         if (setMethod.IsAbstract)
         {
