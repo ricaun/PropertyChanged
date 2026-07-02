@@ -218,7 +218,7 @@ public class PropertyWeaver(
     {
         index = instructions.Insert(index,
             Instruction.Create(OpCodes.Ldarg_0),
-            Instruction.Create(OpCodes.Ldstr, property.Name));
+            Instruction.Create(OpCodes.Ldstr, property.GetPropertyName()));
 
         return instructions.Insert(index, CallEventInvoker(property).ToArray());
     }
@@ -227,7 +227,7 @@ public class PropertyWeaver(
     {
         index = instructions.Insert(index,
             Instruction.Create(OpCodes.Ldarg_0),
-            Instruction.Create(OpCodes.Ldsfld, weaver.EventArgsCache.GetEventArgsField(property)));
+            Instruction.Create(OpCodes.Ldsfld, weaver.EventArgsCache.GetEventArgsField(property.GetPropertyName())));
 
         return instructions.Insert(index, CallEventInvoker(property).ToArray());
     }
@@ -237,7 +237,7 @@ public class PropertyWeaver(
         index = instructions.Insert(index,
             Instruction.Create(OpCodes.Ldarg_0),
             Instruction.Create(OpCodes.Ldarg_0),
-            Instruction.Create(OpCodes.Ldsfld, weaver.EventArgsCache.GetEventArgsField(property)));
+            Instruction.Create(OpCodes.Ldsfld, weaver.EventArgsCache.GetEventArgsField(property.GetPropertyName())));
 
         return instructions.Insert(index, CallEventInvoker(property).ToArray());
     }
@@ -253,7 +253,7 @@ public class PropertyWeaver(
 
         index = instructions.Insert(index,
             Instruction.Create(OpCodes.Ldarg_0),
-            Instruction.Create(OpCodes.Ldstr, property.Name),
+            Instruction.Create(OpCodes.Ldstr, property.GetPropertyName()),
             Instruction.Create(OpCodes.Ldloc, beforeVariable),
             Instruction.Create(OpCodes.Ldloc, afterVariable));
 
@@ -273,7 +273,7 @@ public class PropertyWeaver(
 
         index = instructions.Insert(index,
             Instruction.Create(OpCodes.Ldarg_0),
-            Instruction.Create(OpCodes.Ldstr, property.Name),
+            Instruction.Create(OpCodes.Ldstr, property.GetPropertyName()),
             Instruction.Create(OpCodes.Ldloc, beforeVariable),
             Instruction.Create(OpCodes.Ldloc, afterVariable));
 
