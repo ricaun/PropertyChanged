@@ -25,21 +25,6 @@ public class EventArgsCache
         return field;
     }
 
-    const string IndexerNameSuffix = "[]";
-
-    public FieldReference GetEventArgsField(PropertyDefinition property)
-    {
-        var propertyName = property.HasParameters ? property.Name + IndexerNameSuffix : property.Name;
-        if (!properties.TryGetValue(propertyName, out var field))
-        {
-            var attributes = FieldAttributes.Assembly | FieldAttributes.Static | FieldAttributes.InitOnly;
-            field = new(propertyName, attributes, weaver.PropertyChangedEventArgsReference);
-            properties.Add(propertyName, field);
-        }
-
-        return field;
-    }
-
     public void InjectType()
     {
         if (properties.Count == 0)
