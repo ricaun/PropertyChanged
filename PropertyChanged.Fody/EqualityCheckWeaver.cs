@@ -47,7 +47,29 @@ public class EqualityCheckWeaver
     {
         var propertyReference = propertyData.PropertyDefinition;
         var methodDefinition = propertyData.PropertyDefinition.GetMethod.GetGeneric();
-        InjectEqualityCheck(Instruction.Create(OpCodes.Call, methodDefinition), propertyReference.PropertyType, propertyReference.DeclaringType);
+        var instruction = Instruction.Create(OpCodes.Call, methodDefinition);
+
+        if (propertyReference.HasParameters)
+        {
+            InjectEqualityCheckWithParameters(instruction, propertyReference);
+            return;
+        }
+
+        InjectEqualityCheck(instruction, propertyReference.PropertyType, propertyReference.DeclaringType);
+    }
+
+    void InjectEqualityCheckWithParameters(Instruction targetInstruction, PropertyDefinition propertyReference)
+    {
+        var targetType = propertyReference.PropertyType;
+        var declaringType = propertyReference.DeclaringType;
+
+        if (ShouldSkipEqualityCheck())
+        {
+            typeEqualityFinder.WriteDebug($"\t\t\tEquality Check Skipped for {targetType.Name}");
+            return;
+        }
+
+        // TODO: Implement equality check for properties with parameters
     }
 
     void InjectEqualityCheck(Instruction targetInstruction, TypeReference targetType, TypeReference declaringType)
